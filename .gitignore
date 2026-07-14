@@ -45,6 +45,13 @@ extraction_complete.log
 build_log.txt
 
 # IMPORTANT: MP3 and large JSON files - Too large for GitHub
-# Upload these manually or use Git LFS
+# These will be downloaded separately or use release assets
 app/src/main/res/raw/*.mp3
 app/src/main/assets/bible_fr.json
+
+# SDK and build artifacts
+local.properties
+.gradle/
+*.log
+sdk_install.log
+krypton_brain_install.log
