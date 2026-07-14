@@ -32,6 +32,11 @@
             android:exported="false"
             android:parentActivityName=".ChapterActivity" />
 
+        <activity
+            android:name=".NotesActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
         <service
             android:name=".AudioService"
             android:enabled="true"

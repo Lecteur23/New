@@ -85,10 +85,20 @@ class ReaderActivityWithService : AppCompatActivity(), AudioService.AudioService
 
         loadChapter()
         setupControls()
+        setupNotesButton()
 
         // Bind au service
         Intent(this, AudioService::class.java).also { intent ->
             bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
+        }
+    }
+
+    private fun setupNotesButton() {
+        val fabAddNote = findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabAddNote)
+        fabAddNote.setOnClickListener {
+            AddNoteHelper.showAddNoteDialog(this, reference) {
+                // Note sauvegardée
+            }
         }
     }
 
