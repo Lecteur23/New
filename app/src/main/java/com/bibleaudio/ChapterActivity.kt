@@ -32,7 +32,8 @@ class ChapterActivity : AppCompatActivity() {
         recyclerView.layoutManager = GridLayoutManager(this, 3)
 
         val adapter = ChapterAdapter(book.chapters.size) { chapterIndex ->
-            val intent = Intent(this, ReaderActivity::class.java)
+            // Utilise ReaderActivityWithService pour lecture en arrière-plan
+            val intent = Intent(this, ReaderActivityWithService::class.java)
             intent.putExtra("BOOK_ABBREV", book.abbrev)
             intent.putExtra("CHAPTER_INDEX", chapterIndex)
             startActivity(intent)
