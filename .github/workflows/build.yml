@@ -1,0 +1,66 @@
+name: Build Bible Audio APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        lfs: true
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    - name: Build with Gradle
+      run: ./gradlew assembleDebug --stacktrace
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: bible-audio-apk
+        path: app/build/outputs/apk/debug/app-debug.apk
+        retention-days: 30
+
+    - name: Get APK size
+      run: |
+        APK_SIZE=$(du -h app/build/outputs/apk/debug/app-debug.apk | cut -f1)
+        echo "APK Size: $APK_SIZE"
+        echo "APK_SIZE=$APK_SIZE" >> $GITHUB_ENV
+
+    - name: Create Release Info
+      run: |
+        echo "## 📱 Bible Audio APK" > release_info.txt
+        echo "" >> release_info.txt
+        echo "**Version**: 1.0" >> release_info.txt
+        echo "**Build Date**: $(date +'%Y-%m-%d %H:%M:%S')" >> release_info.txt
+        echo "**Size**: $APK_SIZE" >> release_info.txt
+        echo "" >> release_info.txt
+        echo "### Features:" >> release_info.txt
+        echo "- 66 books of the Bible" >> release_info.txt
+        echo "- 1190 audio chapters (1.5 GB)" >> release_info.txt
+        echo "- Complete French text" >> release_info.txt
+        echo "- 100% offline" >> release_info.txt
+
+    - name: Upload Release Info
+      uses: actions/upload-artifact@v4
+      with:
+        name: release-info
+        path: release_info.txt

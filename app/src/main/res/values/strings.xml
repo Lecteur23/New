@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bible Audio</string>
+    <string name="old_testament">Ancien Testament</string>
+    <string name="new_testament">Nouveau Testament</string>
+    <string name="chapters">Chapitres</string>
+    <string name="chapter">Chapitre %d</string>
+    <string name="play">Lecture</string>
+    <string name="pause">Pause</string>
+    <string name="next">Suivant</string>
+    <string name="previous">Précédent</string>
+    <string name="loading">Chargement...</string>
+</resources>

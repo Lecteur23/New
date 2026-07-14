@@ -1,0 +1,50 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+.gradle/
+
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild
+.cxx
+
+# Logs
+*.log
+
+# Temporary files
+*.swp
+*~
+.*.swp
+
+# Extraction temp files
+bible_extract_temp/
+extraction_complete.log
+build_log.txt
+
+# IMPORTANT: MP3 and large JSON files - Too large for GitHub
+# Upload these manually or use Git LFS
+app/src/main/res/raw/*.mp3
+app/src/main/assets/bible_fr.json
