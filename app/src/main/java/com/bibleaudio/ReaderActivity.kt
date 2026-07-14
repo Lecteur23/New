@@ -91,7 +91,7 @@ class ReaderActivity : AppCompatActivity() {
     private fun getAudioResourceId(): Int {
         val folder = reference.book.audioFolder
         val chapter = reference.chapterNumber
-        val resourceName = "${folder}_${chapter}"
+        val resourceName = "audio_${folder}_${chapter}"
 
         return try {
             val resId = resources.getIdentifier(resourceName, "raw", packageName)

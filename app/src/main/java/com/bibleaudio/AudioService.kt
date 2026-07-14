@@ -140,7 +140,7 @@ class AudioService : Service() {
     private fun getAudioResourceId(reference: BibleReference): Int {
         val folder = reference.book.audioFolder
         val chapter = reference.chapterNumber
-        val resourceName = "${folder}_${chapter}"
+        val resourceName = "audio_${folder}_${chapter}"
         return resources.getIdentifier(resourceName, "raw", packageName)
     }
 
